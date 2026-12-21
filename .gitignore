@@ -1,0 +1,12 @@
+*.dpapi
+*.pem
+*.pfx
+*.key
+.env*
+.tfg-updates/
+.minecraft/
+saves/
+logs/
+mods/
+*.zip
+*.jar

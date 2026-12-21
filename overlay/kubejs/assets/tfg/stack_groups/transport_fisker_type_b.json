@@ -1,0 +1,6 @@
+{
+	"id": "tfg:transport_fisker_type_b",
+	"type": "remi:tag",
+	"name": "stackgroup.remi.tfg_transport_fisker_type_b",
+	"tag": "mts:fisker_type_b"
+}

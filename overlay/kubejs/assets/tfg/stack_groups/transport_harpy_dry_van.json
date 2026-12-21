@@ -1,0 +1,6 @@
+{
+	"id": "tfg:transport_harpy_dry_van",
+	"type": "remi:tag",
+	"name": "stackgroup.remi.tfg_transport_harpy_dry_van",
+	"tag": "mts:harpy_dry_van"
+}

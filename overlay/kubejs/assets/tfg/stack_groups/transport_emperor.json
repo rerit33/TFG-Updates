@@ -1,0 +1,6 @@
+{
+	"id": "tfg:transport_emperor",
+	"type": "remi:tag",
+	"name": "stackgroup.remi.tfg_transport_emperor",
+	"tag": "mts:emperor"
+}
