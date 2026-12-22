@@ -4,6 +4,14 @@
 
 [**Скачать обновлятор в ZIP**](https://github.com/rerit33/TFG-Updates/releases/latest/download/TFG-Update.zip) · [Скачать CMD напрямую](https://github.com/rerit33/TFG-Updates/releases/latest/download/TFG-Update.cmd) · [История версий](https://github.com/rerit33/TFG-Updates/releases)
 
+## Установка в CurseForge
+
+1. Закройте Minecraft. В профиле **TerraFirmaGreg Modern 0.13.21** выберите **⋮ → Открыть папку**.
+2. Извлеките из ZIP файл `TFG-Update.cmd` рядом с папками `mods`, `config` и `kubejs`. Замените прежний CMD, если он там есть.
+3. Запустите новый CMD двойным щелчком. В первой строке будет **CMD 1.0.1**, а в строке с версией игрового патча — **1.0.0**.
+
+Если старый CMD сообщал, что не нашёл Reliable Remover, скачайте обновлятор заново. CMD 1.0.1 узнаёт оригинальный JAR Reliable Remover 3.10.1 для Forge 1.20.1 по контрольной сумме. Подходят обе формы имени, `reliable_remover-3.10.1-1.20.1-forge.jar` и `reliable_remover-3.10.1+1.20.1-forge.jar`. Оставьте одну включённую копию мода с исходным именем.
+
 ## Установка в Prism Launcher
 
 1. Установите TerraFirmaGreg Modern **0.13.21** и закройте Minecraft. Для первого запуска патча удобно создать копию профиля.

@@ -61,7 +61,7 @@ function GetFeed([string]$address) {
     if (!$uri.IsAbsoluteUri -or $uri.Scheme -ne 'https' -or $uri.UserInfo) { throw 'Для загрузки нужен адрес HTTPS.' }
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $req = [Net.HttpWebRequest]::Create($uri)
-    $req.UserAgent = 'TFG-Transport-Updater/1.0'
+    $req.UserAgent = 'TFG-Transport-Updater/1.0.1'
     $req.Timeout = 20000
     $req.ReadWriteTimeout = 20000
     $req.MaximumAutomaticRedirections = 6
@@ -121,6 +121,18 @@ function ValidatePack([string]$text) {
     if (!$files.ContainsKey('config/reliable_remover/immersive_vehicles.json') -or !$files.ContainsKey('kubejs/startup_scripts/tfg_transport_fuel.js')) { throw 'Неполный пакет TFG.' }
     return @{ Version=[version]$pkg.version; Data=$files; Hashes=$names; Legacy=$pkg.legacy; Id=(Digest $bytes) }
 }
+function CheckReliableRemover {
+    # TFG 0.13.21, CurseForge project 1420447, file 10171142.
+    # Prism uses 3.10.1+1.20.1, CurseForge may use 3.10.1-1.20.1.
+    $mods = [IO.DirectoryInfo]::new((Join-Path $game 'mods'))
+    $expected = '4ced62f2daf64a69ba6778bf533f744d7c937d5f0e22b610da050f3a62f58bbc'
+    foreach ($file in $mods.EnumerateFiles('*.jar')) {
+        if ($file.Extension -ne '.jar' -or $file.Length -ne 838144) { continue }
+        if (($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+        if ((FileHash $file.FullName) -eq $expected) { return }
+    }
+    throw 'В mods не найден оригинальный Reliable Remover 3.10.1 для Forge 1.20.1. Проверьте, что мод включён в профиле TFG 0.13.21. Переименовывать JAR не нужно.'
+}
 function CheckBase {
     if ([IO.File]::Exists("$game\server.properties") -or [IO.File]::Exists("$game\server.jar")) { throw 'Это сервер. Обновлятор предназначен для клиентских сборок.' }
     $cfg = Join-Path ([IO.Path]::GetDirectoryName($game)) 'instance.cfg'
@@ -137,9 +149,10 @@ function CheckBase {
         $path = Join-Path $game $key
         if (![IO.File]::Exists($path) -or (TextHash $path) -ne $baseFiles[$key]) { throw "Не совпадает файл TFG 0.13.21 — $key" }
     }
-    foreach ($jar in @('TerraFirmaGreg-Core-Modern-0.9.38.jar','Immersive-Vehicles-1.20.1-25.0.0.jar','MTS-Official-Pack-1.20.1-V30.jar','1.16.5-1.20.1-Belroft-Motors-Mk-15-5.jar','create-automotives-1.20.1-V2.jar','tacz-1.20.1-1.1.8-hotfix2.jar','taczjs-forge-1.4.2+mc1.20.1.jar','kubejs-forge-2001.6.5-build.24.jar','reliable_remover-3.10.1+1.20.1-forge.jar')) {
+    foreach ($jar in @('TerraFirmaGreg-Core-Modern-0.9.38.jar','Immersive-Vehicles-1.20.1-25.0.0.jar','MTS-Official-Pack-1.20.1-V30.jar','1.16.5-1.20.1-Belroft-Motors-Mk-15-5.jar','create-automotives-1.20.1-V2.jar','tacz-1.20.1-1.1.8-hotfix2.jar','taczjs-forge-1.4.2+mc1.20.1.jar','kubejs-forge-2001.6.5-build.24.jar')) {
         if (![IO.File]::Exists("$game\mods\$jar")) { throw "В базовой сборке не найден $jar" }
     }
+    CheckReliableRemover
 }
 function CheckClosed {
     $log = "$game\logs\latest.log"
@@ -214,7 +227,7 @@ function ApplyChanges($changes,$expected,[string]$stateSource) {
 }
 function UpdateGame {
     if ($mode -notin @('install','check','rollback','offline')) { throw 'Варианты запуска: TFG-Update.cmd, TFG-Update.cmd check, TFG-Update.cmd rollback, TFG-Update.cmd offline' }
-    Write-Host 'TFG Transport + TaCZ   /   TerraFirmaGreg 0.13.21'
+    Write-Host 'TFG Transport + TaCZ   /   TerraFirmaGreg 0.13.21   /   CMD 1.0.1'
     Write-Host $game
     Guard $game
     Guard $homeDir
